@@ -19,6 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 휴대폰·태블릿용 가벼운 첫 화면 영상(1280px)을 배포할 때 자동으로 만들어요. 원본만 바꿔 넣으면 돼요.
+      - name: Make mobile hero videos
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          for f in public/hero/*.mp4; do
+            case "$f" in *-mobile.mp4) continue;; esac
+            ffmpeg -v error -y -i "$f" -vf "scale='min(1280,iw)':-2:flags=lanczos" -c:v libx264 -preset slow -crf 23 -tune animation -pix_fmt yuv420p -movflags +faststart -an "${f%.mp4}-mobile.mp4"
+          done
       - uses: withastro/action@v4
   deploy:
     needs: build

@@ -66,7 +66,7 @@ related: 03-seongsu-house   # 관련 프로젝트 폴더 이름 (선택)
 
 ## 그 밖에 고칠 곳
 
-- 첫 화면 영상: `public/hero/main.mp4`(16:9, 3840×2160 권장)와 정지 화면 `main.jpg`를 같은 이름으로 바꿔 넣어요. 이름을 바꾸려면 `src/pages/index.astro`의 `heroVideo`를 고쳐요.
+- 첫 화면 영상: `public/hero/main.mp4`(16:9, 3840×2160 권장)와 정지 화면 `main.jpg`를 같은 이름으로 바꿔 넣어요. 이름을 바꾸려면 `src/pages/index.astro`의 `heroVideo`를 고쳐요. 휴대폰용 가벼운 영상(`main-mobile.mp4`)은 배포할 때 자동으로 만들어지니 따로 넣지 않아도 돼요.
 - 사진 페이지: `src/photos/`에 사진을 넣어요. 파일 이름 순서대로 나와요.
 - 이름, 이메일, 링크: `src/site.ts`
 - 소개 페이지: `src/pages/about.astro`

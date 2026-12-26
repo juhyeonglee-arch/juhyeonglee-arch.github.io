@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { existsSync } from 'node:fs';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .sort((a, b) => b.data.number - a.data.number);
@@ -11,11 +12,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
 // 실제 프로젝트가 하나도 없을 때만 보이는 예시 틀 (번호만 표시)
 const examples = [3, 2, 1];
 const heroVideo = 'main';
+// 휴대폰·태블릿용 가벼운 영상(<이름>-mobile.mp4)은 배포할 때 자동으로 만들어져요. 있으면 화면 폭 960px 이하에서 그걸 써요.
+const heroMobile = heroVideo && existsSync(`public/hero/${heroVideo}-mobile.mp4`);
 ---
 <Base overlayHeader>
   <section class:list={['hero', { 'has-video': heroVideo }]} aria-label="첫 화면">
     {heroVideo && (
-      <video class="hero-video" src={`${base}/hero/${heroVideo}.mp4`} poster={`${base}/hero/${heroVideo}.jpg`} autoplay muted loop playsinline preload="auto" aria-label="Contour Model Generator: SHP 지도에서 레이저 시트, 등고선 모형까지 쌓이는 과정"></video>
+      <video class="hero-video" poster={`${base}/hero/${heroVideo}.jpg`} autoplay muted loop playsinline preload="auto" aria-label="Contour Model Generator: SHP 지도에서 레이저 시트, 등고선 모형까지 쌓이는 과정">
+        {heroMobile && <source src={`${base}/hero/${heroVideo}-mobile.mp4`} type="video/mp4" media="(max-width: 960px)" />}
+        <source src={`${base}/hero/${heroVideo}.mp4`} type="video/mp4" />
+      </video>
     )}
   </section>
   <main class="projects">
