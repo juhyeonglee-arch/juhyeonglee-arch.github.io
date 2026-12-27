@@ -25,6 +25,7 @@ const heroMobile = heroVideo && existsSync(`public/hero/${heroVideo}-mobile.mp4`
     )}
   </section>
   <main class="projects">
+    <h1 class="sr-only">프로젝트</h1>
     {projects.length === 0 && examples.map((n) => (
       <a class="project example" href={`${base}/projects/example/`}>
         <div class="pair">

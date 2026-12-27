@@ -8,6 +8,7 @@ const photos: ImageMetadata[] = Object.entries(files).sort(([a], [b]) => a.local
 ---
 <Base title="사진" current="photos">
   <main class="photos">
+    <h1 class="sr-only">사진</h1>
     {photos.map((p, i) => <Image src={p} alt={`사진 ${i + 1}`} widths={[640, 1000, 1600]} sizes="(max-width: 960px) 100vw, 50vw" />)}
   </main>
 </Base>

@@ -4,6 +4,7 @@ import { SITE } from '../site';
 ---
 <Base title="소개" current="about">
   <main class="about">
+    <h1 class="sr-only">소개</h1>
     <div class="body">
       <p class="purpose">나의 건축을 찾아가며 남기는 생각과 작업의 기록.</p>
       <p>[자기소개 2~3문장: 하는 일, 관심 있는 주제]</p>
@@ -16,7 +17,7 @@ import { SITE } from '../site';
         <li><span class="num">2024–</span> 고려대학교 건축학 전공, 인공지능응용융합전공</li>
       </ul>
       <h2 class="muted">연락</h2>
-      <p>{SITE.email}</p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     </div>
   </main>
 </Base>
