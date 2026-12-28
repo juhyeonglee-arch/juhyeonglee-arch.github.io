@@ -1,7 +1,7 @@
 ---
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import { SITE } from '../site';
-interface Props { title?: string; description?: string; overlayHeader?: boolean; current?: 'projects' | 'notes' | 'photos' | 'about'; noindex?: boolean }
+interface Props { title?: string; description?: string; overlayHeader?: boolean; current?: 'projects' | 'notes' | 'photos' | 'about' | 'none'; noindex?: boolean }
 const { title, description = SITE.description, overlayHeader = false, current = 'projects', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);

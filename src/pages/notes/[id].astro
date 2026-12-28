@@ -21,7 +21,7 @@ const fmt = (x: Date) => `${x.getFullYear()}.${String(x.getMonth() + 1).padStart
       <p class="meta muted"><span class="num">{fmt(d.date)}</span> · {d.kind}</p>
       <h1>{d.title}</h1>
     </header>
-    {d.cover && <Image class="cover" src={d.cover} alt="" widths={[640, 1000, 1400]} sizes="(max-width: 720px) 100vw, 960px" />}
+    {d.cover && <Image class="cover" src={d.cover} alt={`${d.title} 대표 이미지`} widths={[640, 1000, 1400]} sizes="(max-width: 720px) 100vw, 960px" />}
     <div class="body"><Content /></div>
     <nav class="pager" aria-label="노트 이동">
       <a href={`${base}/notes/`}>노트 목록</a>

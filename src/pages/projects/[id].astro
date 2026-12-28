@@ -29,7 +29,7 @@ const facts = [
       </div>
       <dl>{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
     </section>
-    <Image class="wide" src={d.cover} alt={`${d.title} 대표 사진`} widths={[960, 1600, 2400]} sizes="100vw" />
+    <Image class="wide" src={d.cover} alt={`${d.title} 대표 사진`} widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
     <section class="text"><div></div><div class="body"><Content /></div></section>
     {d.photos.length > 0 && (
       <section class="photos">{d.photos.map((ph, i) => (

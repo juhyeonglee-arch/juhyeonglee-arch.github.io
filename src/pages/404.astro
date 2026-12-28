@@ -1,0 +1,18 @@
+---
+// 없는 주소로 들어왔을 때 보이는 페이지
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="페이지를 찾을 수 없어요" noindex current="none">
+  <main class="nf">
+    <h1>페이지를 찾을 수 없어요</h1>
+    <p class="muted">주소가 바뀌었거나 없는 페이지예요.</p>
+    <p><a href={`${base}/`}>처음으로</a></p>
+  </main>
+</Base>
+<style>
+  .nf { padding: 64px var(--gutter) 0; min-height: 50vh; }
+  h1 { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+  p { margin: 0 0 24px; }
+  a { text-decoration: underline; text-underline-offset: 4px; }
+</style>
