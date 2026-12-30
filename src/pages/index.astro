@@ -62,7 +62,7 @@ const heroMobile = heroVideo && existsSync(`public/hero/${heroVideo}-mobile.mp4`
   .hero { height: 100vh; height: 100svh; min-height: 560px; background: var(--ground); overflow: hidden; }
   .hero-video { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--ground); }
   @media (max-width: 720px) {
-    .hero.has-video { height: auto; min-height: 0; padding-top: 72px; }
+    .hero.has-video { height: auto; min-height: 0; }
     .hero-video { height: auto; aspect-ratio: 16 / 9; }
   }
   .ph { display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--muted); font-size: 12px; }

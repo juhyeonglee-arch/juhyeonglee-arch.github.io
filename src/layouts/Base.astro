@@ -81,6 +81,8 @@ const nav = [
     gap: 16px; padding: 24px var(--gutter);
   }
   .site-header.overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
+  /* 휴대폰에서는 첫 화면 영상 위에 겹치지 않고 그 위에 놓여요 */
+  @media (max-width: 720px) { .site-header.overlay { position: static; } }
   .box { background: var(--ground); }
   .name { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; padding: 10px 14px; margin-left: -14px; }
   .overlay .name { margin-left: 0; }
