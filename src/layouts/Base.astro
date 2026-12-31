@@ -82,7 +82,6 @@ const nav = [
   }
   .site-header.overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 2; }
   /* 휴대폰에서는 첫 화면 영상 위에 겹치지 않고 그 위에 놓여요 */
-  @media (max-width: 720px) { .site-header.overlay { position: static; } }
   .box { background: var(--ground); }
   .name { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; padding: 10px 14px; margin-left: -14px; }
   .overlay .name { margin-left: 0; }
@@ -95,4 +94,10 @@ const nav = [
   }
   .links { display: flex; gap: 16px; }
   .links a, .mail { color: var(--muted); }
+  @media (max-width: 720px) {
+    .site-header.overlay { position: static; }
+    /* 휴대폰에서 메뉴가 이름 아래로 내려가도 왼쪽 글자 끝이 이름과 맞도록. 모든 페이지에서 같은 자리 */
+    .overlay .name { margin-left: -14px; }
+    nav { margin-left: -14px; }
+  }
 </style>
